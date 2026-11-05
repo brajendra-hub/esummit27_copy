@@ -1,0 +1,152 @@
+/* Retheme: RGB triplets. accent = rocket orange, glow = arc-reactor cyan */
+:root{--accent:255 106 26;--glow:34 211 238;--a:rgb(var(--accent));--g:rgb(var(--glow))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:#05060a;color:#fff;font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:72rem;margin:auto;padding:6rem 1.5rem}
+.dim{color:rgba(255,255,255,.55)}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--g));z-index:100}
+.cursor{position:fixed;top:-150px;left:-150px;width:300px;height:300px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,rgb(var(--glow)/.12),transparent)}
+.navwrap{position:fixed;inset:1.2rem 0 auto;display:flex;justify-content:center;z-index:50;padding:0 1rem}
+.nav{display:flex;align-items:center;gap:.25rem;padding:.5rem .75rem;border-radius:99px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(0,0,0,.6);backdrop-filter:blur(16px);box-shadow:0 0 40px rgb(var(--accent)/.15);transition:.3s}
+.nav.hide{transform:translateY(-120%);opacity:0}
+.nav img{height:2rem;width:2rem;border-radius:50%;object-fit:contain;margin-right:.4rem}
+.nav a{padding:.4rem .8rem;border-radius:99px;font-size:.9rem;color:rgba(255,255,255,.7);transition:.2s}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav b{color:var(--a);font-size:.65rem;margin-right:.2rem}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:0 1.5rem}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.spot{position:absolute;top:-10rem;left:50%;width:62rem;height:38rem;max-width:140vw;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgb(var(--accent)/.35),transparent);filter:blur(30px);animation:spot 2s both;pointer-events:none}
+@keyframes spot{from{opacity:0;scale:.8}to{opacity:1;scale:1}}
+.meteors span{position:absolute;top:-10%;width:1px;height:90px;opacity:0;background:linear-gradient(to bottom,var(--a),transparent);animation:meteor linear infinite}
+@keyframes meteor{0%{transform:translate(0,0) rotate(30deg);opacity:1}100%{transform:translate(-500px,900px) rotate(30deg);opacity:0}}
+.hero-in{position:relative;z-index:2;max-width:72rem;width:100%;margin:auto;padding-top:6rem;display:grid;gap:2.5rem;align-items:center;grid-template-columns:1.3fr 1fr}
+.eyebrow{color:var(--g);text-transform:uppercase;letter-spacing:.35em;font-size:.8rem}
+h1{margin-top:1rem;font-size:clamp(3.2rem,9vw,6.5rem);line-height:1;background:linear-gradient(#fff,rgba(255,255,255,.4));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{color:var(--a);-webkit-text-fill-color:var(--a)}
+.theme{margin-top:.6rem;font-size:clamp(1.6rem,4vw,2.6rem);background:linear-gradient(90deg,var(--a),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:1.2rem;max-width:34rem;font-size:1.1rem;color:rgba(255,255,255,.6)}
+.countdown{display:flex;gap:.8rem;margin-top:1.5rem}
+.countdown div{min-width:4.2rem;padding:.6rem;text-align:center;border:1px solid rgba(255,255,255,.12);border-radius:.8rem;background:rgba(255,255,255,.04)}
+.countdown b{display:block;font-size:1.6rem}.countdown small{font-size:.7rem;color:rgba(255,255,255,.5)}
+.btns{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.btn{display:inline-block;padding:.8rem 1.8rem;border-radius:99px;background:var(--a);color:#000;font-weight:700;box-shadow:0 0 30px rgb(var(--accent)/.5);transition:transform .15s,box-shadow .2s}
+.btn.ghost{background:none;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:none;font-weight:500}
+.btn:hover{box-shadow:0 0 45px rgb(var(--accent)/.7)}.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.logo{width:min(24rem,85%);margin:auto;filter:drop-shadow(0 0 60px rgb(var(--glow)/.4));animation:rocket-launch 8s ease-in-out infinite}
+@keyframes rocket-launch{
+  0%,54%,100%{transform:translateY(0) rotate(0) scale(1);opacity:1}
+  60%{transform:translateY(12px) rotate(-3deg) scale(.97);opacity:1}
+  70%,76%{transform:translateY(-68vh) rotate(8deg) scale(.5);opacity:0}
+  87%{transform:translateY(-20vh) rotate(-5deg) scale(.85);opacity:.55}
+  94%{transform:translateY(0) rotate(0) scale(1);opacity:1}
+}
+.marq{overflow:hidden;border-block:1px solid rgba(255,255,255,.1);padding:1.2rem 0}
+.track{display:flex;gap:2.5rem;width:max-content;animation:marq 30s linear infinite}
+.track span{white-space:nowrap;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,255,255,.25)}
+.track span::after{content:"•";margin-left:2.5rem;color:var(--a)}
+@keyframes marq{to{transform:translateX(-25%)}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;text-align:center;padding-block:4rem 0}
+.stats b{display:block;font-size:clamp(2.5rem,7vw,4.5rem);color:var(--a)}.stats small{color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem}
+.title{font-size:clamp(2rem,5vw,3rem)}.title span{color:var(--a)}
+.gen{margin-top:2rem;max-width:56rem;line-height:1.7}.big{font-size:1.15rem;color:rgba(255,255,255,.75)}
+.gen span{display:inline-block;opacity:0;filter:blur(8px);transition:opacity .5s,filter .5s}.gen.in span{opacity:1;filter:none}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+.cards{display:grid;gap:1.2rem;margin-top:3rem}.four{grid-template-columns:repeat(4,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+.card{position:relative;overflow:hidden;padding:1.6rem;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:#0a0b10;transition:border-color .3s,box-shadow .3s,transform .15s}
+.card::before{content:"";position:absolute;inset:0;opacity:0;transition:.3s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgb(var(--accent)/.2),transparent 60%)}
+.card:hover{border-color:rgb(var(--accent)/.6)}.card:hover::before{opacity:1}
+.card>*{position:relative}.card i{color:var(--a);font-style:normal;font-size:.85rem}
+.card h3{margin:.6rem 0 .4rem;font-size:1.3rem}.card p{color:rgba(255,255,255,.6);font-size:.92rem;line-height:1.6}
+.ico{font-size:2rem}.card a{display:inline-block;margin-top:1rem;color:var(--a);font-size:.9rem;transition:transform .2s}.card a:hover{transform:translateX(4px)}
+.tilt{will-change:transform}.tilt:hover{box-shadow:0 0 50px rgb(var(--accent)/.2)}
+.cta{position:relative;overflow:hidden;text-align:center;padding:6rem 1.5rem}
+.cta h2{position:relative;font-size:clamp(2rem,6vw,3.5rem);margin-bottom:2rem}.cta h2 span{color:var(--a)}.cta .btn{position:relative}
+footer{border-top:1px solid rgba(255,255,255,.1)}.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;padding-block:3.5rem}
+.foot img{height:3.5rem;margin-bottom:1rem}.foot h4{margin-bottom:.8rem}.foot p{color:rgba(255,255,255,.7);margin-bottom:.3rem}.foot a:hover{color:var(--a)}
+.soc{display:flex;flex-wrap:wrap;gap:.7rem}.soc a{padding:.4rem 1rem;border:1px solid rgba(255,255,255,.15);border-radius:99px;font-size:.85rem;transition:.2s}.soc a:hover{border-color:var(--a)}
+.copy{text-align:center;color:rgba(255,255,255,.4);font-size:.85rem;padding-bottom:2rem}
+@media(max-width:800px){.hero-in,.foot{grid-template-columns:1fr}.four,.three{grid-template-columns:1fr 1fr}.nav b{display:none}.logo{width:15rem}}
+@media(max-width:520px){.four,.three{grid-template-columns:1fr}.stats{gap:.4rem}.stats b{font-size:clamp(1.25rem,8vw,2.5rem)}.stats small{font-size:.55rem;letter-spacing:.05em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.gen span,.reveal{opacity:1;filter:none;transform:none}}
+
+/* ===== Rocket launch loop v2 ===== */
+.stage{--t:18s;--skip:.22;--ax:39;--tx:20%;--ty:70%;position:relative;z-index:1;width:min(20rem,70%);margin:auto}
+.rocket{position:relative;transform-origin:52% 40%;will-change:transform;pointer-events:none}
+.shake{position:relative}
+.go .shake{animation:shake var(--t) linear infinite}
+.logo{display:block;position:relative;width:100%;margin:0;animation:none;filter:drop-shadow(0 0 60px rgb(var(--glow)/.4))}
+
+/* flame: tapered cone from the nozzle, rotates with the rocket */
+.plume{position:absolute;left:calc(var(--tx) - 280px);top:calc(var(--ty) - 40px);width:280px;height:80px;
+  transform-origin:100% 50%;opacity:0;pointer-events:none;transform:rotate(calc(var(--ax)*-1deg)) scale(0)}
+.go .plume{animation:plume var(--t) infinite}
+.plume::before,.plume::after{content:"";position:absolute;inset:0;animation:flick .07s ease-in-out infinite alternate}
+.plume::before{clip-path:polygon(100% 8%,100% 92%,0 50%);filter:blur(7px);
+  background:linear-gradient(270deg,rgb(var(--accent)),rgb(var(--glow)) 35%,rgb(var(--accent)/.5) 70%,transparent)}
+.plume::after{clip-path:polygon(100% 32%,100% 68%,12% 50%);filter:blur(2px);
+  background:linear-gradient(270deg,#fff,#d9f4ff 30%,rgb(var(--glow)/.8) 65%,transparent)}
+@keyframes flick{from{transform:scaleY(.82)}to{transform:scaleY(1.1)}}
+
+/* pad effects (stay on the ground) */
+.flash{position:absolute;left:var(--tx);top:var(--ty);width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;
+  background:radial-gradient(closest-side,rgb(var(--accent)/.9),rgb(var(--glow)/.25) 50%,transparent);
+  filter:blur(6px);opacity:0;pointer-events:none}
+.go .flash{animation:flash var(--t) infinite}
+.smoke{position:absolute;left:var(--tx);top:var(--ty);width:0;height:0;pointer-events:none}
+.smoke i,.smoke u{position:absolute;left:-45px;top:-45px;width:90px;height:90px;border-radius:50%;opacity:0;filter:blur(10px);
+  background:radial-gradient(circle,rgba(255,255,255,.55),rgba(190,170,150,.3) 50%,transparent 70%)}
+.go .smoke i{animation:puff var(--t) ease-out infinite}
+.go .smoke u{animation:dust var(--t) ease-out infinite}
+.smoke i:nth-child(1){--px:-80px;--py:60px;--ps:2.6}.smoke i:nth-child(2){--px:-30px;--py:90px;--ps:3}
+.smoke i:nth-child(3){--px:-130px;--py:30px;--ps:2.8}.smoke i:nth-child(4){--px:20px;--py:60px;--ps:2.4}
+.smoke i:nth-child(5){--px:-170px;--py:90px;--ps:3.2}.smoke i:nth-child(6){--px:-60px;--py:20px;--ps:2.2}
+.smoke u:nth-child(7){--px:-70px;--py:20px;--ps:2}.smoke u:nth-child(8){--px:50px;--py:25px;--ps:1.8}
+.smoke u:nth-child(9){--px:-20px;--py:30px;--ps:2.2}
+
+/* timeline (18s): idle 0-26% | ignition 26-38% | flight 38-88% | settle 88-96% | wait 96-100% */
+@keyframes shake{0%,25%{transform:none}26%{transform:translate(1px,0)}27%{transform:translate(-1px,1px)}
+  28%{transform:translate(2px,-1px)}29%{transform:translate(-2px,0)}30%{transform:translate(2px,1px)}
+  31%{transform:translate(-3px,-1px)}32%{transform:translate(3px,1px)}33%{transform:translate(-3px,1px)}
+  34%{transform:translate(4px,-2px)}35%{transform:translate(-4px,2px)}36%{transform:translate(3px,-1px)}
+  37%{transform:translate(-2px,1px)}38%,100%{transform:none}}
+@keyframes plume{
+  0%,24%{opacity:0;transform:rotate(calc(var(--ax)*-1deg)) scale(0)}
+  28%{opacity:.7;transform:rotate(calc(var(--ax)*-1deg)) scale(.3,.6)}
+  38%{opacity:1;transform:rotate(calc(var(--ax)*-1deg)) scale(1,1)}
+  50%{opacity:1;transform:rotate(calc(var(--ax)*-1deg)) scale(2.6,1.1)}
+  63%{opacity:1;transform:rotate(calc(var(--ax)*-1deg)) scale(3.2,1.2)}
+  76%{opacity:1;transform:rotate(calc(var(--ax)*-1deg)) scale(2.2,1)}
+  86%{opacity:1;transform:rotate(calc(var(--ax)*-1deg)) scale(1,.8)}
+  89%{opacity:.8;transform:rotate(calc(var(--ax)*-1deg)) scale(.6,.6)}
+  92%,100%{opacity:0;transform:rotate(calc(var(--ax)*-1deg)) scale(.1,.2)}}
+@keyframes flash{0%,25%{opacity:0;transform:scale(.3)}34%{opacity:.9;transform:scale(1)}46%{opacity:.4;transform:scale(2.4)}
+  54%,87%{opacity:0;transform:scale(3)}89%{opacity:.7;transform:scale(1)}95%,100%{opacity:0;transform:scale(1.8)}}
+@keyframes puff{0%,26%{opacity:0;transform:translate(0,0) scale(.3)}34%{opacity:.8}52%{opacity:.4}
+  66%,100%{opacity:0;transform:translate(var(--px),var(--py)) scale(var(--ps))}}
+@keyframes dust{0%,87%{opacity:0;transform:translate(0,0) scale(.3)}90%{opacity:.6}
+  98%,100%{opacity:0;transform:translate(var(--px),var(--py)) scale(var(--ps))}}
+
+  .go .shake,.go .plume,.go .flash,.go .smoke i,.go .smoke u{
+    animation-delay:calc(var(--t) * var(--skip) * -1);
+  }
+/* tune mode (?tune): freeze and show the flame statically */
+.tune .rocket{pointer-events:auto}.tune .logo{cursor:crosshair}
+.tune .plume{opacity:1;transform:rotate(calc(var(--ax)*-1deg)) scale(1.3,1)}
+@media(max-width:800px){.stage{width:12rem}}
+
+.plume{display:none!important}
+
+/* start the first launch early */
+.go .shake,.go .plume,.go .flash,.go .smoke i,.go .smoke u{
+  animation-delay:calc(var(--t) * var(--skip) * -1);
+}
+/* left text above the flying logo */
+.hero-in > div:first-child{position:relative;z-index:5}
+/* remove flame (optional) */
+.plume{display:none!important}
