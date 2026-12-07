@@ -5,8 +5,10 @@ const EVENT_DATE = "";
 
 // Meteors
 const met = document.createElement("div"); met.className = "meteors"; $(".hero").prepend(met);
-for (let i = 0; i < 16; i++) { const s = document.createElement("span");
-  s.style.cssText = `left:${(i * 53) % 110}%;animation-delay:${(i * .37) % 5}s;animation-duration:${3 + i % 5}s`; met.append(s); }
+for (let i = 0; i < 16; i++) {
+  const s = document.createElement("span");
+  s.style.cssText = `left:${(i * 53) % 110}%;animation-delay:${(i * .37) % 5}s;animation-duration:${3 + i % 5}s`; met.append(s);
+}
 
 // Floating nav (hides on scroll down) + scroll progress bar
 const nav = $(".nav"), bar = $(".progress"); let last = 0;
@@ -44,8 +46,10 @@ $$(".card").forEach(c => {
 
 // Magnetic buttons
 $$(".magnet").forEach(b => {
-  b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect();
-    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .25}px)`; });
+  b.addEventListener("mousemove", e => {
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .25}px)`;
+  });
   b.addEventListener("mouseleave", () => b.style.transform = "");
 });
 
@@ -70,11 +74,16 @@ else (function tick() {
     const lab = document.body.appendChild(document.createElement("div"));
     lab.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:200;background:#000;color:#0f0;padding:8px 12px;font:13px monospace;border:1px solid #0f0";
     const show = () => lab.textContent = ["--tx", "--ty", "--ax"].map(k => `${k}:${getComputedStyle(st).getPropertyValue(k).trim()}`).join("  ") + "   | click logo = flame origin, ←/→ = angle";
-    st.addEventListener("click", e => { const b = $(".logo").getBoundingClientRect();
+    st.addEventListener("click", e => {
+      const b = $(".logo").getBoundingClientRect();
       st.style.setProperty("--tx", ((e.clientX - b.left) / b.width * 100).toFixed(1) + "%");
-      st.style.setProperty("--ty", ((e.clientY - b.top) / b.height * 100).toFixed(1) + "%"); show(); });
-    addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      st.style.setProperty("--ax", num("--ax") + (e.key === "ArrowRight" ? 1 : -1)); show(); } });
+      st.style.setProperty("--ty", ((e.clientY - b.top) / b.height * 100).toFixed(1) + "%"); show();
+    });
+    addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        st.style.setProperty("--ax", num("--ax") + (e.key === "ArrowRight" ? 1 : -1)); show();
+      }
+    });
     show(); return;
   }
 

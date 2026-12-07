@@ -1,6 +1,4 @@
 # E-Summit 2k27 (static HTML/CSS/JS)
-Open index.html, or run `npx serve` / VS Code "Live Server" (port 5500).
-- Retheme: --accent / --glow in style.css
-- Countdown: set EVENT_DATE in script.js
-- Logo: replace the remote logo URL in index.html (3 places) with your local file
-- Event links: replace href="#" on the Register links
+A test website of E-Summit E-Cell initiative of IIT Patna for future.
+Made with help of Claude Code, edited later to add e-cell logo and proper links.
+Made a soothing transition of e-cell logo in a rocket launch style using js/css only.
